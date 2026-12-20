@@ -20,6 +20,7 @@ jobs:
           /tmp/baseline/prefix/bin/tar --version > /tmp/start.txt
           mkdir -p /tmp/baseline-payload
           echo "payload built by release job" > /tmp/baseline-payload/artifact.txt
+          cd /tmp
           /tmp/baseline/prefix/bin/tar -cf /tmp/baseline-payload.tar baseline-payload
           /tmp/baseline/prefix/bin/tar -tf /tmp/baseline-payload.tar >> /tmp/start.txt
           cat /tmp/start.txt

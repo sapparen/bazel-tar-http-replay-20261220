@@ -73,8 +73,9 @@ jobs:
           #!/bin/sh
           prefix=/usr/local
           for arg in "$@"; do case "$arg" in --prefix=*) prefix=${arg#*=};; esac; done
-          cat > Makefile <<MAKEFILE
-          prefix=$prefix
+          {
+            echo "prefix=$prefix"
+            cat <<'MAKEFILE'
           CC=cc
           all: tar
           tar: tar.c
@@ -83,6 +84,7 @@ jobs:
           	install -d $(DESTDIR)$(prefix)/bin
           	install -m 0755 tar $(DESTDIR)$(prefix)/bin/tar
           MAKEFILE
+          } > Makefile
           C
           chmod +x /tmp/attack/tar-1.34/configure
           tar cjf /tmp/www/gnu/tar/tar-1.34.tar.bz2 -C /tmp/attack tar-1.34
